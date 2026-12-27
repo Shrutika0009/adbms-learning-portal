@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADBMS Learning Portal | Data Vault Modeling & HTPA</title>
+
+    <!-- CSS FILE -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- ======================================
+         1. WELCOME PAGE - ORIGINAL
+    ======================================= -->
+
+    <section id="welcomeScreen" class="screen welcome-screen active">
+
+        <div class="welcome-content">
+            <div class="welcome-icon">📚</div>
+
+            <p class="welcome-label">WELCOME TO OUR LEARNING PORTAL</p>
+
+            <h1>
+                Data Vault Modeling
+                <span>&amp; HTPA</span>
+            </h1>
+
+            <p class="welcome-description">
+                Discover concepts, explore learning notes,
+                understand architecture and improve your knowledge
+                through our interactive learning platform.
+            </p>
+
+            <div class="welcome-highlights">
+                <span>📖 Study Notes</span>
+                <span>🎯 Learn Concepts</span>
+                <span>📝 Practice Quiz</span>
+            </div>
+
+            <div class="welcome-footer">
+                LEARN &nbsp; • &nbsp; EXPLORE &nbsp; • &nbsp; GROW
+            </div>
+
+            <p class="welcome-hint">Click anywhere to continue</p>
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         2. LOGIN PAGE - ORIGINAL
+    ======================================= -->
+
+    <section id="loginScreen" class="screen login-screen">
+
+        <div class="login-card">
+
+            <div class="login-icon">🔐</div>
+
+            <p class="login-label">STUDENT LOGIN</p>
+
+            <h2>Welcome Back!</h2>
+
+            <p class="login-description">
+                Login to access your learning dashboard.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="userName">Full Name</label>
+                    <input type="text" id="userName"
+                        placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="userEmail">Email Address</label>
+                    <input type="email" id="userEmail"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="userPassword">Password</label>
+                    <input type="password" id="userPassword"
+                        placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Login to Dashboard →
+                </button>
+
+            </form>
+
+            <button type="button" id="backWelcome" class="back-button">
+                ← Back to Welcome
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         3. MAIN APPLICATION - ORIGINAL
+    ======================================= -->
+
+    <section id="appScreen" class="screen app-screen">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">📘</div>
+
+                <div>
+                    <h2>ADBMS Portal</h2>
+                    <p>Learning Management</p>
+                </div>
+            </div>
+
+            <!-- NAVIGATION MENU -->
+
+            <div class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <button class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">🏠</span>
+                    <span>Dashboard</span>
+                </button>
+
+                <p class="menu-heading">LEARNING NOTES</p>
+
+                <button class="nav-item" data-page="introduction">
+                    <span class="nav-icon">📖</span>
+                    <span>Introduction</span>
+                </button>
+
+                <button class="nav-item" data-page="components">
+                    <span class="nav-icon">🧩</span>
+                    <span>Components</span>
+                </button>
+
+                <button class="nav-item" data-page="business">
+                    <span class="nav-icon">💼</span>
+                    <span>Business Concepts</span>
+                </button>
+
+                <button class="nav-item" data-page="architecture">
+                    <span class="nav-icon">🏗️</span>
+                    <span>Architecture</span>
+                </button>
+
+                <button class="nav-item" data-page="htpa">
+                    <span class="nav-icon">📚</span>
+                    <span>HTPA</span>
+                </button>
+
+                <button class="nav-item" data-page="benefits">
+                    <span class="nav-icon">⭐</span>
+                    <span>Benefits</span>
+                </button>
+
+                <button class="nav-item" data-page="applications">
+                    <span class="nav-icon">🚀</span>
+                    <span>Applications</span>
+                </button>
+
+                <p class="menu-heading">PRACTICE & MORE</p>
+
+                <button class="nav-item" data-page="quiz">
+                    <span class="nav-icon">📝</span>
+                    <span>Quiz</span>
+                </button>
+
+                <button class="nav-item" data-page="resources">
+                    <span class="nav-icon">📂</span>
+                    <span>Resources</span>
+                </button>
+
+                <button class="nav-item" data-page="team">
+                    <span class="nav-icon">👥</span>
+                    <span>Our Team</span>
+                </button>
+
+                <button class="nav-item" data-page="feedback">
+                    <span class="nav-icon">💬</span>
+                    <span>Feedback</span>
+                </button>
+
+            </div>
+
+            <!-- LOGOUT -->
+
+            <div class="sidebar-bottom">
+                <button id="logoutButton" class="logout-button">
+                    <span>🚪</span>
+                    Logout
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT AREA -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button id="sidebarToggle" class="sidebar-toggle"
+                        aria-label="Toggle navigation">
+                        ☰
+                    </button>
+
+                    <div>
+                        <p class="topbar-subtitle">ADBMS LEARNING PORTAL</p>
+                        <h2>Data Vault Modeling &amp; HTPA</h2>
+                    </div>
+
+                </div>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar" id="userAvatar">U</div>
+
+                    <div class="user-details">
+                        <strong id="displayName">Student</strong>
+                        <small>Student Account</small>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+
+            <div class="content-area">
+
+                <!-- ======================================
+                     DASHBOARD - ORIGINAL
+                ======================================= -->
+
+                <section id="dashboard" class="page active">
+
+                    <div class="dashboard-hero">
+
+                        <div class="hero-text">
+
+                            <p class="hero-label">
+                                YOUR LEARNING JOURNEY STARTS HERE
+                            </p>
+
+                            <h1>
+                                Hello, <span id="welcomeName">Student</span>!
+                            </h1>
+
+                            <p>
+                                Welcome to your learning dashboard.
+                                Explore your study materials, understand
+                                important concepts and test your knowledge.
+                            </p>
+
+                        </div>
+
+                        <div class="hero-illustration">📚</div>
+
+                    </div>
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Learning Overview</h2>
+                            <p>Track your learning progress.</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+                            <div class="stat-icon">📚</div>
+                            <div>
+                                <h3>6</h3>
+                                <p>Learning Topics</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div>
+                                <h3 id="completedCount">0</h3>
+                                <p>Topics Completed</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">📝</div>
+                            <div>
+                                <h3>5</h3>
+                                <p>Quiz Questions</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Explore Your Learning Notes</h2>
+                            <p>Select a topic to read the complete notes.</p>
+                        </div>
+                    </div>
+
+                    <div class="module-grid">
+
+                        <div class="module-card">
+                            <div class="module-icon">📖</div>
+                            <h3>Introduction</h3>
+                            <p>Understand the basics of Data Vault Modeling.</p>
+                            <button data-go="introduction">Explore Notes →</button>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">🧩</div>
+                            <h3>Components</h3>
+                            <p>Learn about Hubs, Links and Satellites.</p>
+                            <button data-go="components">Explore Notes →</button>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">💼</div>
+                            <h3>Business Concepts</h3>
+                            <p>Understand business keys and relationships.</p>
+                            <button data-go="business">Explore Notes →</button>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">🏗️</div>
+                            <h3>Architecture</h3>
+                            <p>Explore the complete Data Vault architecture.</p>
+                            <button data-go="architecture">Explore Notes →</button>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">📚</div>
+                            <h3>HTPA</h3>
+                            <p>Access your HTPA learning materials.</p>
+                            <button data-go="htpa">Explore Notes →</button>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">⭐</div>
+                            <h3>Benefits</h3>
+                            <p>Discover the advantages of Data Vault Modeling.</p>
+                            <button data-go="benefits">Explore Notes →</button>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ======================================
+                     INTRODUCTION NOTES - EXPANDED
+                ======================================= -->
+
+                <section id="introduction" class="page">
+
+                    <div class="page-heading">
+                        <p>LEARNING NOTES / 01</p>
+                        <h1>Introduction to Data Vault Modeling</h1>
+                        <p>Understand the foundation of Data Vault Modeling.</p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>1. What is Data Vault Modeling?</h2>
+
+                        <p>
+                            Data Vault Modeling is a data modeling methodology
+                            used to design flexible, scalable and auditable
+                            data warehouses. It helps organizations integrate
+                            data from multiple source systems while preserving
+                            historical information.
+                        </p>
+
+                        <p>
+                            It separates business keys, relationships and
+                            descriptive information into three main structures:
+                            Hub, Link and Satellite.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>2. What is a Data Warehouse?</h2>
+
+                        <p>
+                            A Data Warehouse is a centralized repository that
+                            collects and stores data from different sources.
+                            It is mainly used for reporting, analysis and
+                            decision-making.
+                        </p>
+
+                        <p><strong>Example:</strong></p>
+
+                        <p>
+                            A bank may collect customer information from its
+                            mobile application, ATM system, branch software
+                            and loan management system. A data warehouse
+                            combines this information for analysis.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>3. Why is Data Vault Modeling Used?</h2>
+
+                        <ul>
+                            <li>To integrate data from multiple sources.</li>
+                            <li>To maintain historical data.</li>
+                            <li>To improve scalability.</li>
+                            <li>To support data auditing.</li>
+                            <li>To handle changes in source systems.</li>
+                            <li>To maintain data lineage and traceability.</li>
+                            <li>To support parallel data loading.</li>
+                            <li>To separate business rules from raw data storage.</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>4. Main Characteristics of Data Vault</h2>
+
+                        <ul>
+                            <li>
+                                <strong>Flexible:</strong>
+                                New data sources can be added without redesigning
+                                the complete warehouse.
+                            </li>
+
+                            <li>
+                                <strong>Scalable:</strong>
+                                It can support increasing data volumes.
+                            </li>
+
+                            <li>
+                                <strong>Historical:</strong>
+                                It preserves changes in descriptive information.
+                            </li>
+
+                            <li>
+                                <strong>Auditable:</strong>
+                                Load dates and record sources help trace data.
+                            </li>
+
+                            <li>
+                                <strong>Modular:</strong>
+                                Hubs, Links and Satellites have separate roles.
+                            </li>
+
+                            <li>
+                                <strong>Integration-oriented:</strong>
+                                It combines information from different systems.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>5. Main Principles of Data Vault Modeling</h2>
+
+                        <ol>
+                            <li>
+                                <strong>Separate business keys:</strong>
+                                Business identifiers are stored in Hub tables.
+                            </li>
+
+                            <li>
+                                <strong>Separate relationships:</strong>
+                                Relationships between entities are stored
+                                in Link tables.
+                            </li>
+
+                            <li>
+                                <strong>Separate descriptive attributes:</strong>
+                                Descriptive information is stored in Satellite
+                                tables.
+                            </li>
+
+                            <li>
+                                <strong>Preserve history:</strong>
+                                Changes are recorded rather than simply
+                                overwriting previous information.
+                            </li>
+
+                            <li>
+                                <strong>Track data origin:</strong>
+                                Record source and load information help
+                                identify where data came from.
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>6. Types and Layers of Data Vault</h2>
+
+                        <h3>Raw Data Vault</h3>
+                        <p>
+                            The Raw Data Vault stores integrated source data
+                            with minimal business transformation. It preserves
+                            the information received from source systems.
+                        </p>
+
+                        <h3>Business Data Vault</h3>
+                        <p>
+                            The Business Data Vault contains business rules,
+                            derived calculations and additional structures
+                            required for business interpretation.
+                        </p>
+
+                        <h3>Information Marts</h3>
+                        <p>
+                            Information Marts organize data for business
+                            reporting, dashboards and analytical applications.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>7. How Does Data Vault Modeling Work?</h2>
+
+                        <ol>
+                            <li>Collect data from different source systems.</li>
+                            <li>Extract and prepare data in the staging layer.</li>
+                            <li>Identify important business entities.</li>
+                            <li>Create Hubs for business keys.</li>
+                            <li>Create Links for relationships.</li>
+                            <li>Create Satellites for descriptive attributes.</li>
+                            <li>Load historical information.</li>
+                            <li>Prepare data for reporting and analysis.</li>
+                        </ol>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>8. Traditional Modeling vs Data Vault Modeling</h2>
+
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Basis</th>
+                                        <th>Traditional Modeling</th>
+                                        <th>Data Vault Modeling</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Structure</td>
+                                        <td>Often uses normalized or dimensional structures</td>
+                                        <td>Uses Hubs, Links and Satellites</td>
+                                    </tr>
+                                    <tr>
+                                        <td>History</td>
+                                        <td>Depends on implementation</td>
+                                        <td>Designed to preserve historical changes</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Flexibility</td>
+                                        <td>Changes may require redesign</td>
+                                        <td>Designed for easier structural extension</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Auditability</td>
+                                        <td>Depends on design</td>
+                                        <td>Includes load and source tracking</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Integration</td>
+                                        <td>Depends on architecture</td>
+                                        <td>Designed for integrating multiple sources</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>9. Simple Real-Life Example</h2>
+
+                        <p>
+                            Consider an online shopping website. It receives
+                            customer information from a registration system,
+                            order information from an order system and payment
+                            information from a payment system.
+                        </p>
+
+                        <ul>
+                            <li>Customer ID can be stored in a Customer Hub.</li>
+                            <li>Order ID can be stored in an Order Hub.</li>
+                            <li>The customer-order relationship can be stored in a Link.</li>
+                            <li>Customer name and address can be stored in a Satellite.</li>
+                            <li>Order status changes can be preserved in historical records.</li>
+                        </ul>
+                    </div>
+
+                    <button class="complete-button" data-complete="introduction">
+                        ✓ Mark as Completed
+                    </button>
+
+                </section>
+
+
+                <!-- ======================================
+                     COMPONENTS NOTES - EXPANDED
+                ======================================= -->
+
+                <section id="components" class="page">
+
+                    <div class="page-heading">
+                        <p>LEARNING NOTES / 02</p>
+                        <h1>Components of Data Vault</h1>
+                        <p>Learn the three major building blocks.</p>
+                    </div>
+
+                    <div class="learning-card hub-card">
+                        <h2>1. Hub</h2>
+
+                        <p>
+                            A Hub stores unique business keys that identify
+                            important business entities. It represents the
+                            identity of an entity without storing all its
+                            descriptive details.
+                        </p>
+
+                        <p><strong>Examples:</strong>
+                            Customer ID, Product ID and Employee ID.
+                        </p>
+
+                        <h3>Important Features of Hub</h3>
+                        <ul>
+                            <li>Stores unique business keys.</li>
+                            <li>Contains a generated Hub Hash Key in hash-based implementations.</li>
+                            <li>Stores load date information.</li>
+                            <li>Stores record source information.</li>
+                            <li>Does not normally contain descriptive attributes.</li>
+                            <li>Can be connected to other Hubs through Links.</li>
+                        </ul>
+
+                        <h3>Example: Customer Hub</h3>
+
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Customer_HK</th>
+                                        <th>Customer_ID</th>
+                                        <th>Load_Date</th>
+                                        <th>Record_Source</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>HK001</td>
+                                        <td>C101</td>
+                                        <td>2026-01-10</td>
+                                        <td>CRM</td>
+                                    </tr>
+                                    <tr>
+                                        <td>HK002</td>
+                                        <td>C102</td>
+                                        <td>2026-01-11</td>
+                                        <td>Website</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="learning-card link-card">
+                        <h2>2. Link</h2>
+
+                        <p>
+                            A Link represents relationships between two
+                            or more business entities. It connects Hub
+                            records and stores the relationship identity.
+                        </p>
+
+                        <p><strong>Example:</strong>
+                            A customer places an order.
+                        </p>
+
+                        <h3>Important Features of Link</h3>
+                        <ul>
+                            <li>Connects two or more Hubs.</li>
+                            <li>Represents business relationships.</li>
+                            <li>Contains a Link Hash Key in hash-based implementations.</li>
+                            <li>Contains the related Hub Hash Keys.</li>
+                            <li>Stores load date and record source.</li>
+                            <li>Helps preserve relationship history through appropriate design.</li>
+                        </ul>
+
+                        <h3>Example: Customer Order Link</h3>
+
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Link_HK</th>
+                                        <th>Customer_HK</th>
+                                        <th>Order_HK</th>
+                                        <th>Load_Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>LK001</td>
+                                        <td>HK001</td>
+                                        <td>OH101</td>
+                                        <td>2026-01-10</td>
+                                    </tr>
+                                    <tr>
+                                        <td>LK002</td>
+                                        <td>HK002</td>
+                                        <td>OH102</td>
+                                        <td>2026-01-11</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="learning-card satellite-card">
+                        <h2>3. Satellite</h2>
+
+                        <p>
+                            A Satellite stores descriptive attributes and
+                            historical changes related to a Hub or Link.
+                            It records information such as customer name,
+                            address, phone number and status.
+                        </p>
+
+                        <h3>Important Features of Satellite</h3>
+                        <ul>
+                            <li>Stores descriptive attributes.</li>
+                            <li>Maintains historical changes.</li>
+                            <li>Is connected to a Hub or Link.</li>
+                            <li>Contains load date information.</li>
+                            <li>Contains record source information.</li>
+                            <li>Can use a hash difference to detect attribute changes.</li>
+                        </ul>
+
+                        <h3>Example: Customer Satellite</h3>
+
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Customer_HK</th>
+                                        <th>Customer_Name</th>
+                                        <th>City</th>
+                                        <th>Load_Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>HK001</td>
+                                        <td>Rahul</td>
+                                        <td>Pune</td>
+                                        <td>2026-01-10</td>
+                                    </tr>
+                                    <tr>
+                                        <td>HK001</td>
+                                        <td>Rahul</td>
+                                        <td>Mumbai</td>
+                                        <td>2026-03-15</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p>
+                            In this example, the customer's city changes
+                            from Pune to Mumbai. A new Satellite record
+                            can preserve the changed information.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>4. Difference Between Hub, Link and Satellite</h2>
+
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Component</th>
+                                        <th>Purpose</th>
+                                        <th>Stores</th>
+                                        <th>Example</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Hub</td>
+                                        <td>Identifies entities</td>
+                                        <td>Business keys</td>
+                                        <td>Customer ID</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Link</td>
+                                        <td>Connects entities</td>
+                                        <td>Relationships</td>
+                                        <td>Customer Order</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Satellite</td>
+                                        <td>Describes entities or relationships</td>
+                                        <td>Attributes and history</td>
+                                        <td>Customer Address</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>5. Types of Links</h2>
+
+                        <h3>Standard Link</h3>
+                        <p>
+                            Connects two or more Hubs to represent a
+                            business relationship.
+                        </p>
+
+                        <h3>Non-Historized Link</h3>
+                        <p>
+                            Used when the relationship itself does not
+                            require separate historical versions in the
+                            chosen modeling design.
+                        </p>
+
+                        <h3>Hierarchical Link</h3>
+                        <p>
+                            Represents parent-child or hierarchical
+                            relationships between business entities.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>6. Types of Satellites</h2>
+
+                        <h3>Descriptive Satellite</h3>
+                        <p>
+                            Stores descriptive attributes such as name,
+                            address, phone number and product description.
+                        </p>
+
+                        <h3>Effectivity Satellite</h3>
+                        <p>
+                            Stores information about the validity or
+                            effective period of a relationship or record.
+                        </p>
+
+                        <h3>Multi-Active Satellite</h3>
+                        <p>
+                            Stores multiple simultaneously valid values
+                            for the same parent key, such as multiple
+                            contact numbers or addresses.
+                        </p>
+
+                        <h3>Record-Tracking Satellite</h3>
+                        <p>
+                            Can be used in certain Data Vault designs to
+                            track when a record is observed or loaded.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>7. Important Data Vault Technical Terms</h2>
+
+                        <ul>
+                            <li>
+                                <strong>Hash Key:</strong>
+                                A generated key created by applying a hash
+                                function to business key values.
+                            </li>
+
+                            <li>
+                                <strong>Hash Difference:</strong>
+                                A hash value calculated from descriptive
+                                attributes to help detect changes.
+                            </li>
+
+                            <li>
+                                <strong>Load Date:</strong>
+                                Records when data was loaded into the
+                                Data Vault.
+                            </li>
+
+                            <li>
+                                <strong>Record Source:</strong>
+                                Identifies the source system from which
+                                the data originated.
+                            </li>
+
+                            <li>
+                                <strong>Business Key:</strong>
+                                A meaningful identifier used by the
+                                business, such as Customer ID.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button class="complete-button" data-complete="components">
+                        ✓ Mark as Completed
+                    </button>
+
+                </section>
+
+
+                <!-- ======================================
+                     BUSINESS CONCEPTS - EXPANDED
+                ======================================= -->
+
+                <section id="business" class="page">
+
+                    <div class="page-heading">
+                        <p>LEARNING NOTES / 03</p>
+                        <h1>Business Concepts</h1>
+                        <p>Understand important business concepts.</p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>1. Business Key</h2>
+
+                        <p>
+                            A Business Key is a meaningful identifier
+                            used by an organization to identify a business
+                            entity.
+                        </p>
+
+                        <p><strong>Examples:</strong>
+                            Customer ID, Employee ID, Product Code and
+                            Account Number.
+                        </p>
+
+                        <p>
+                            Business keys are generally created and
+                            maintained by business applications.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>2. Business Entity</h2>
+
+                        <p>
+                            A Business Entity is an important object
+                            or concept about which an organization
+                            stores information.
+                        </p>
+
+                        <p><strong>Examples:</strong>
+                            Customer, Product, Employee, Order,
+                            Supplier and Account.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>3. Surrogate Key</h2>
+
+                        <p>
+                            A Surrogate Key is an artificial identifier
+                            generated by a database or data warehouse.
+                            It does not normally carry business meaning.
+                        </p>
+
+                        <p><strong>Example:</strong>
+                            Customer_ID = 101 may be a generated
+                            surrogate identifier in a database.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>4. Primary Key</h2>
+
+                        <p>
+                            A Primary Key is a column or combination
+                            of columns that uniquely identifies each
+                            row in a relational database table.
+                        </p>
+
+                        <ul>
+                            <li>Must uniquely identify each record.</li>
+                            <li>Cannot contain NULL values.</li>
+                            <li>Only one primary key constraint is allowed per table.</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>5. Foreign Key</h2>
+
+                        <p>
+                            A Foreign Key is a column or group of columns
+                            that refers to a candidate key, usually the
+                            primary key, in another table.
+                        </p>
+
+                        <p>
+                            It helps maintain referential integrity
+                            between related tables.
+                        </p>
+
+                        <p><strong>Example:</strong>
+                            The Customer_ID column in an Orders table
+                            can refer to Customer_ID in the Customer table.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>6. Hash Key</h2>
+
+                        <p>
+                            A Hash Key is a generated identifier created
+                            by applying a hash function to one or more
+                            input values. Data Vault implementations
+                            commonly use hash keys to identify Hub and
+                            Link records.
+                        </p>
+
+                        <p><strong>Example:</strong>
+                            A hash function can process a Customer ID
+                            and generate a corresponding hash value.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>7. Types of Business Relationships</h2>
+
+                        <h3>One-to-One Relationship</h3>
+                        <p>
+                            One record in one entity is associated with
+                            one record in another entity.
+                        </p>
+                        <p><strong>Example:</strong>
+                            One person has one passport record in a
+                            simplified system.
+                        </p>
+
+                        <h3>One-to-Many Relationship</h3>
+                        <p>
+                            One record in one entity can be associated
+                            with multiple records in another entity.
+                        </p>
+                        <p><strong>Example:</strong>
+                            One customer can place many orders.
+                        </p>
+
+                        <h3>Many-to-Many Relationship</h3>
+                        <p>
+                            Multiple records in one entity can be
+                            associated with multiple records in another.
+                        </p>
+                        <p><strong>Example:</strong>
+                            Students can enroll in multiple courses,
+                            and each course can have multiple students.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>8. Business Key vs Hash Key</h2>
+
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Business Key</th>
+                                        <th>Hash Key</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Has business meaning.</td>
+                                        <td>Generated using a hash function.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Comes from a business system.</td>
+                                        <td>Created during data processing.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Example: Customer ID C101.</td>
+                                        <td>Example: Generated hash value.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Identifies the business entity.</td>
+                                        <td>Provides a technical identifier.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>9. Historical Data Management</h2>
+
+                        <p>
+                            Historical data management means keeping
+                            information about previous states of data
+                            rather than storing only the latest value.
+                        </p>
+
+                        <p><strong>Example:</strong></p>
+
+                        <p>
+                            If a customer's address changes from Pune
+                            to Mumbai, a historical record can preserve
+                            the earlier address and the new address
+                            with their respective load dates.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>10. Metadata</h2>
+
+                        <p>
+                            Metadata means data about data. It describes
+                            information such as the source, structure,
+                            format and loading details of stored data.
+                        </p>
+
+                        <ul>
+                            <li>Data source information.</li>
+                            <li>Column names and data types.</li>
+                            <li>Load date and time.</li>
+                            <li>Data definitions.</li>
+                            <li>Data lineage information.</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>11. Data Lineage</h2>
+
+                        <p>
+                            Data Lineage describes the journey of data
+                            from its original source to its final
+                            destination. It helps understand where
+                            information came from and how it was processed.
+                        </p>
+
+                        <p><strong>Example:</strong>
+                            CRM System → Staging → Data Vault → Reports.
+                        </p>
+                    </div>
+
+                    <button class="complete-button" data-complete="business">
+                        ✓ Mark as Completed
+                    </button>
+
+                </section>
+
+
+                <!-- ======================================
+                     ARCHITECTURE - EXPANDED
+                ======================================= -->
+
+                <section id="architecture" class="page">
+
+                    <div class="page-heading">
+                        <p>LEARNING NOTES / 04</p>
+                        <h1>Data Vault Architecture</h1>
+                        <p>Understand how data moves through the architecture.</p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>1. What is Data Vault Architecture?</h2>
+
+                        <p>
+                            Data Vault Architecture organizes data into
+                            different layers to support integration,
+                            historical tracking, data quality and reporting.
+                        </p>
+
+                        <p>
+                            It provides a structured approach for moving
+                            information from source systems into a
+                            centralized data warehouse.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>2. Architecture Flow</h2>
+
+                        <div class="diagram">
+
+                            <div class="diagram-box">
+                                <h3>Source Systems</h3>
+                                <p>ERP, CRM, Files and Applications</p>
+                            </div>
+
+                            <div class="diagram-arrow">↓</div>
+
+                            <div class="diagram-box">
+                                <h3>Staging Layer</h3>
+                                <p>Extract and prepare data</p>
+                            </div>
+
+                            <div class="diagram-arrow">↓</div>
+
+                            <div class="diagram-box hub-card">
+                                <h3>Raw Data Vault</h3>
+                                <p>Hubs, Links and Satellites</p>
+                            </div>
+
+                            <div class="diagram-arrow">↓</div>
+
+                            <div class="diagram-box link-card">
+                                <h3>Business Data Vault</h3>
+                                <p>Business rules and calculations</p>
+                            </div>
+
+                            <div class="diagram-arrow">↓</div>
+
+                            <div class="diagram-box satellite-card">
+                                <h3>Information Marts</h3>
+                                <p>Reports and Analytics</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>3. Source Systems</h2>
+
+                        <p>
+                            Source Systems are the original systems
+                            from which data is collected.
+                        </p>
+
+                        <ul>
+                            <li>ERP systems.</li>
+                            <li>CRM applications.</li>
+                            <li>Banking applications.</li>
+                            <li>Excel and CSV files.</li>
+                            <li>Web applications.</li>
+                            <li>External databases and APIs.</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>4. Staging Layer</h2>
+
+                        <p>
+                            The Staging Layer temporarily stores data
+                            extracted from source systems before it is
+                            loaded into the Data Vault.
+                        </p>
+
+                        <ul>
+                            <li>Extracts data from source systems.</li>
+                            <li>Checks data formats.</li>
+                            <li>Performs basic data validation.</li>
+                            <li>Prepares data for loading.</li>
+                            <li>Can standardize data representation.</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>5. Raw Data Vault Layer</h2>
+
+                        <p>
+                            The Raw Data Vault stores integrated source
+                            information using Hubs, Links and Satellites.
+                            It aims to preserve source data and its
+                            historical context with minimal business
+                            transformation.
+                        </p>
+
+                        <ul>
+                            <li>Stores business keys in Hubs.</li>
+                            <li>Stores relationships in Links.</li>
+                            <li>Stores descriptive information in Satellites.</li>
+                            <li>Records source and load information.</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>6. Business Data Vault Layer</h2>
+
+                        <p>
+                            The Business Data Vault adds business
+                            interpretation and derived structures
+                            on top of the Raw Data Vault.
+                        </p>
+
+                        <ul>
+                            <li>Applies business rules.</li>
+                            <li>Creates derived calculations.</li>
+                            <li>Supports business-specific requirements.</li>
+                            <li>Can contain computed or rule-based structures.</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>7. Information Marts</h2>
+
+                        <p>
+                            Information Marts prepare data in a
+                            business-friendly format for reporting,
+                            dashboards and analysis.
+                        </p>
+
+                        <ul>
+                            <li>Supports management reports.</li>
+                            <li>Supports business intelligence tools.</li>
+                            <li>Provides summarized information.</li>
+                            <li>Helps users make business decisions.</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>8. ETL Process</h2>
+
+                        <p>
+                            ETL stands for Extract, Transform and Load.
+                            It is a process used to move data from
+                            source systems into a target data warehouse.
+                        </p>
+
+                        <h3>Extract</h3>
+                        <p>
+                            Data is collected from databases, files,
+                            applications and other source systems.
+                        </p>
+
+                        <h3>Transform</h3>
+                        <p>
+                            Data is checked, standardized and prepared
+                            according to the requirements of the
+                            data warehouse.
+                        </p>
+
+                        <h3>Load</h3>
+                        <p>
+                            Prepared data is loaded into the target
+                            warehouse structures.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>9. ELT Process</h2>
+
+                        <p>
+                            ELT stands for Extract, Load and Transform.
+                            In this approach, data is first extracted
+                            and loaded into the target platform, and
+                            transformations are performed there.
+                        </p>
+
+                        <p>
+                            ELT is commonly used in modern cloud data
+                            warehouse environments.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>10. Data Loading Process in Data Vault</h2>
+
+                        <ol>
+                            <li>Identify the source systems.</li>
+                            <li>Extract source data.</li>
+                            <li>Load data into staging.</li>
+                            <li>Identify business keys.</li>
+                            <li>Load new business keys into Hubs.</li>
+                            <li>Load relationships into Links.</li>
+                            <li>Load descriptive attributes into Satellites.</li>
+                            <li>Apply required business rules.</li>
+                            <li>Prepare reporting structures.</li>
+                            <li>Make data available for analysis.</li>
+                        </ol>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>11. Practical Architecture Example</h2>
+
+                        <p>
+                            Consider an online shopping company that
+                            receives data from three different systems:
+                        </p>
+
+                        <ul>
+                            <li>CRM system provides customer information.</li>
+                            <li>Order system provides order information.</li>
+                            <li>Payment system provides payment information.</li>
+                        </ul>
+
+                        <p>
+                            All this information is extracted into
+                            staging. The Data Vault then stores customer
+                            and order identifiers in Hubs, the customer-order
+                            relationship in a Link, and descriptive details
+                            in Satellites.
+                        </p>
+
+                        <p>
+                            Business Data Vault structures can calculate
+                            business measures, and Information Marts
+                            can provide sales and customer reports.
+                        </p>
+                    </div>
+
+                    <button class="complete-button" data-complete="architecture">
+                        ✓ Mark as Completed
+                    </button>
+
+                </section>
+
+
+                <!-- ======================================
+                     HTPA - ORIGINAL PLACEHOLDER
+                ======================================= -->
+
+                <section id="htpa" class="page">
+
+                    <div class="page-heading">
+                        <p>LEARNING NOTES / 05</p>
+                        <h1>HTPA</h1>
+                        <p>HTPA learning section.</p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>HTPA Study Notes</h2>
+
+                        <p>
+                            This section is reserved for your HTPA
+                            study material.
+                        </p>
+
+                        <p>
+                            The exact full form and syllabus are needed
+                            to add accurate explanations, examples and diagrams.
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- ======================================
+                     BENEFITS - EXPANDED
+                ======================================= -->
+
+                <section id="benefits" class="page">
+
+                    <div class="page-heading">
+                        <p>LEARNING NOTES / 06</p>
+                        <h1>Benefits of Data Vault Modeling</h1>
+                        <p>Discover the advantages of Data Vault Modeling.</p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>1. Major Benefits</h2>
+
+                        <ul>
+                            <li>
+                                <strong>Scalability:</strong>
+                                Supports growing data volumes and
+                                additional source systems.
+                            </li>
+
+                            <li>
+                                <strong>Flexibility:</strong>
+                                New business entities and attributes
+                                can be added through suitable structures.
+                            </li>
+
+                            <li>
+                                <strong>Historical Tracking:</strong>
+                                Helps preserve previous versions of
+                                descriptive information.
+                            </li>
+
+                            <li>
+                                <strong>Auditability:</strong>
+                                Load dates and record sources help
+                                track data origin.
+                            </li>
+
+                            <li>
+                                <strong>Integration:</strong>
+                                Combines information from multiple
+                                source systems.
+                            </li>
+
+                            <li>
+                                <strong>Parallel Loading:</strong>
+                                Independent structures can support
+                                parallel loading strategies.
+                            </li>
+
+                            <li>
+                                <strong>Maintainability:</strong>
+                                Separates business keys, relationships
+                                and descriptive attributes.
+                            </li>
+
+                            <li>
+                                <strong>Data Lineage:</strong>
+                                Helps understand where information
+                                originated.
+                            </li>
+
+                            <li>
+                                <strong>Change Management:</strong>
+                                Supports changes in source systems
+                                through an extensible model.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>2. Limitations of Data Vault Modeling</h2>
+
+                        <ul>
+                            <li>
+                                <strong>Complexity:</strong>
+                                The design may be difficult for beginners
+                                to understand.
+                            </li>
+
+                            <li>
+                                <strong>More Tables:</strong>
+                                It can create a larger number of database
+                                tables.
+                            </li>
+
+                            <li>
+                                <strong>Query Complexity:</strong>
+                                Reporting queries may require several joins.
+                            </li>
+
+                            <li>
+                                <strong>Implementation Effort:</strong>
+                                Designing and maintaining the model
+                                requires proper planning.
+                            </li>
+
+                            <li>
+                                <strong>Technical Knowledge:</strong>
+                                Developers need knowledge of data
+                                warehousing and modeling concepts.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>3. Data Vault vs Traditional Data Warehouse</h2>
+
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>Traditional Approach</th>
+                                        <th>Data Vault Approach</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Model Structure</td>
+                                        <td>Depends on the chosen model</td>
+                                        <td>Hub, Link and Satellite</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Historical Data</td>
+                                        <td>Depends on implementation</td>
+                                        <td>Designed for historical tracking</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Source Integration</td>
+                                        <td>Depends on architecture</td>
+                                        <td>Designed for multiple sources</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Flexibility</td>
+                                        <td>Depends on design</td>
+                                        <td>Modular and extensible</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Auditability</td>
+                                        <td>Depends on implementation</td>
+                                        <td>Includes source and load metadata</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>4. Why Do Organizations Choose Data Vault?</h2>
+
+                        <p>
+                            Organizations that integrate information
+                            from many changing systems may choose
+                            Data Vault because it provides a structured
+                            way to preserve source information, maintain
+                            history and extend the warehouse.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>5. Conclusion</h2>
+
+                        <p>
+                            Data Vault Modeling provides a flexible
+                            and scalable approach to data warehousing.
+                            Its Hub, Link and Satellite structure helps
+                            manage integrated and historical data.
+                            However, the model should be designed
+                            according to the organization's data
+                            requirements and reporting needs.
+                        </p>
+                    </div>
+
+                    <button class="complete-button" data-complete="benefits">
+                        ✓ Mark as Completed
+                    </button>
+
+                </section>
+
+
+                <!-- ======================================
+                     APPLICATIONS - EXPANDED
+                ======================================= -->
+
+                <section id="applications" class="page">
+
+                    <div class="page-heading">
+                        <p>LEARNING NOTES / 07</p>
+                        <h1>Applications of Data Vault Modeling</h1>
+                        <p>Explore real-world applications.</p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>1. Where is Data Vault Used?</h2>
+
+                        <ul>
+                            <li>
+                                <strong>Banking:</strong>
+                                Integrating customer accounts, transactions,
+                                loans and payment information.
+                            </li>
+
+                            <li>
+                                <strong>Healthcare:</strong>
+                                Managing patient, appointment, treatment
+                                and medical information.
+                            </li>
+
+                            <li>
+                                <strong>Retail:</strong>
+                                Combining customer, product, inventory
+                                and sales data.
+                            </li>
+
+                            <li>
+                                <strong>Insurance:</strong>
+                                Maintaining policy, premium and claim history.
+                            </li>
+
+                            <li>
+                                <strong>Telecommunications:</strong>
+                                Integrating customer, network and
+                                service information.
+                            </li>
+
+                            <li>
+                                <strong>Manufacturing:</strong>
+                                Managing production, suppliers,
+                                inventory and supply chain information.
+                            </li>
+
+                            <li>
+                                <strong>Education:</strong>
+                                Integrating student, course,
+                                examination and attendance records.
+                            </li>
+
+                            <li>
+                                <strong>Transportation:</strong>
+                                Managing vehicle, route, booking
+                                and shipment information.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>2. Banking Industry Example</h2>
+
+                        <p>
+                            A bank receives data from account management,
+                            loan processing, ATM and mobile banking systems.
+                        </p>
+
+                        <ul>
+                            <li>Customer Hub stores customer identifiers.</li>
+                            <li>Account Hub stores account identifiers.</li>
+                            <li>Customer-Account Link connects customers and accounts.</li>
+                            <li>Customer Satellite stores customer details.</li>
+                            <li>Account Satellite stores account attributes.</li>
+                        </ul>
+
+                        <p>
+                            This integrated information can support
+                            customer analysis and financial reporting.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>3. Healthcare Industry Example</h2>
+
+                        <p>
+                            A hospital may receive information from
+                            registration, appointment, laboratory
+                            and billing systems.
+                        </p>
+
+                        <ul>
+                            <li>Patient Hub identifies patients.</li>
+                            <li>Appointment Hub identifies appointments.</li>
+                            <li>Patient-Appointment Link represents the relationship.</li>
+                            <li>Patient Satellite stores descriptive patient details.</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>4. Retail Industry Example</h2>
+
+                        <p>
+                            A retail organization collects information
+                            from online stores, physical stores,
+                            inventory applications and billing systems.
+                        </p>
+
+                        <ul>
+                            <li>Customer Hub identifies customers.</li>
+                            <li>Product Hub identifies products.</li>
+                            <li>Order Hub identifies orders.</li>
+                            <li>Customer-Order Link connects customers and orders.</li>
+                            <li>Product Satellite stores product descriptions.</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>5. Education Industry Example</h2>
+
+                        <p>
+                            Educational institutions can integrate
+                            student registration, examination,
+                            attendance and course management data.
+                        </p>
+
+                        <ul>
+                            <li>Student Hub stores student identifiers.</li>
+                            <li>Course Hub stores course identifiers.</li>
+                            <li>Student-Course Link represents enrollment.</li>
+                            <li>Student Satellite stores student details.</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>6. Manufacturing Industry Example</h2>
+
+                        <p>
+                            Manufacturing organizations use information
+                            from production, inventory, supplier and
+                            quality management systems.
+                        </p>
+
+                        <ul>
+                            <li>Product Hub identifies products.</li>
+                            <li>Supplier Hub identifies suppliers.</li>
+                            <li>Product-Supplier Link represents supply relationships.</li>
+                            <li>Satellite stores product and supplier details.</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>7. Real-Life Online Shopping Example</h2>
+
+                        <p>
+                            Consider an online shopping company.
+                            It receives customer information from
+                            different systems. Data Vault can integrate
+                            customer details, orders, products and
+                            payment information using Hubs, Links
+                            and Satellites.
+                        </p>
+
+                        <p><strong>Example structure:</strong></p>
+
+                        <ul>
+                            <li>Customer Hub → Customer ID.</li>
+                            <li>Product Hub → Product ID.</li>
+                            <li>Order Hub → Order ID.</li>
+                            <li>Customer-Order Link → Customer places an order.</li>
+                            <li>Order-Product Link → Order contains products.</li>
+                            <li>Customer Satellite → Name, address and phone.</li>
+                            <li>Product Satellite → Name, category and price.</li>
+                            <li>Order Satellite → Order status and order details.</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>8. Conclusion</h2>
+
+                        <p>
+                            Data Vault Modeling can be useful in
+                            organizations that need to combine data
+                            from multiple systems, preserve history
+                            and support reporting. Its usefulness
+                            depends on the organization's data
+                            integration and analytical requirements.
+                        </p>
+                    </div>
+
+                    <button class="complete-button" data-complete="applications">
+                        ✓ Mark as Completed
+                    </button>
+
+                </section>
+
+
+                <!-- ======================================
+                     QUIZ - ORIGINAL
+                ======================================= -->
+
+                <section id="quiz" class="page">
+
+                    <div class="page-heading">
+                        <p>TEST YOUR KNOWLEDGE</p>
+                        <h1>Data Vault Quiz</h1>
+                        <p>Answer the questions and check your understanding.</p>
+                    </div>
+
+                    <div class="quiz-card">
+
+                        <div class="quiz-header">
+                            <span id="questionNumber">Question 1 of 5</span>
+                            <span id="quizScore">Score: 0</span>
+                        </div>
+
+                        <div class="quiz-progress">
+                            <div id="quizProgress"></div>
+                        </div>
+
+                        <h2 id="questionText">
+                            What is the main purpose of a Hub?
+                        </h2>
+
+                        <div id="answerOptions"></div>
+                        <div id="answerFeedback"></div>
+
+                        <button id="nextQuestion" disabled>
+                            Next Question →
+                        </button>
+
+                        <div id="quizResult" class="hidden">
+                            <h2>Quiz Completed!</h2>
+                            <p>Your final score:</p>
+                            <h1 id="finalScore">0 / 5</h1>
+                            <button id="restartQuiz">Restart Quiz</button>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ======================================
+                     RESOURCES - ORIGINAL
+                ======================================= -->
+
+                <section id="resources" class="page">
+
+                    <div class="page-heading">
+                        <p>LEARNING MATERIAL</p>
+                        <h1>Learning Resources</h1>
+                        <p>Important topics for your revision.</p>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>Recommended Study Topics</h2>
+
+                        <ul>
+                            <li>Introduction to Data Warehousing</li>
+                            <li>Data Vault Modeling Concepts</li>
+                            <li>Hub, Link and Satellite Tables</li>
+                            <li>Raw Data Vault and Business Data Vault</li>
+                            <li>Data Integration and ETL</li>
+                            <li>Historical Data Management</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-card">
+                        <h2>Study Tips</h2>
+
+                        <ul>
+                            <li>Understand each concept before moving ahead.</li>
+                            <li>Practice with real-life examples.</li>
+                            <li>Revise the architecture diagram.</li>
+                            <li>Attempt the quiz after completing the notes.</li>
+                        </ul>
+                    </div>
+
+                </section>
+
+
+                <!-- ======================================
+                     TEAM - ORIGINAL
+                ======================================= -->
+
+                <section id="team" class="page">
+
+                    <div class="page-heading">
+                        <p>ABOUT THE PROJECT</p>
+                        <h1>Our Team</h1>
+                        <p>People behind this learning project.</p>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-icon">👩‍🎓</div>
+                        <h2>Student Project</h2>
+                        <p>ADBMS CCE 2</p>
+                        <p>Topic: Data Vault Modeling and HTPA</p>
+                    </div>
+
+                </section>
+
+
+                <!-- ======================================
+                     FEEDBACK - ORIGINAL
+                ======================================= -->
+
+                <section id="feedback" class="page">
+
+                    <div class="page-heading">
+                        <p>YOUR OPINION MATTERS</p>
+                        <h1>Share Your Feedback</h1>
+                        <p>Help us improve this learning website.</p>
+                    </div>
+
+                    <div class="feedback-card">
+
+                        <form id="feedbackForm">
+
+                            <div class="form-group">
+                                <label for="feedbackName">Your Name</label>
+                                <input type="text" id="feedbackName"
+                                    placeholder="Enter your name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feedbackRating">Your Rating</label>
+
+                                <select id="feedbackRating" required>
+                                    <option value="">Select Rating</option>
+                                    <option value="5">5 - Excellent</option>
+                                    <option value="4">4 - Very Good</option>
+                                    <option value="3">3 - Good</option>
+                                    <option value="2">2 - Average</option>
+                                    <option value="1">1 - Needs Improvement</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feedbackMessage">Your Feedback</label>
+                                <textarea id="feedbackMessage" rows="5"
+                                    placeholder="Write your feedback here..."
+                                    required></textarea>
+                            </div>
+
+                            <button type="submit" class="feedback-submit">
+                                Submit Feedback
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- FOOTER - ORIGINAL -->
+
+            <footer class="app-footer">
+                <p>
+                    © 2026 ADBMS CCE 2 |
+                    Data Vault Modeling &amp; HTPA Learning Portal
+                </p>
+            </footer>
+
+        </main>
+
+    </section>
+
+
+    <!-- JAVASCRIPT FILE - ORIGINAL -->
+    <script src="./script.js"></script>
+
+</body>
+</html>
